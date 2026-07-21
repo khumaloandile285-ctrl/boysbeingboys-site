@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boys.Being.Boys — EPK</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root { --black:#0a0a0a;--white:#f2f0eb;--red:#bf3327;--red-dark:#7c2015;--grey:#1a1a1a;--muted:#888;--accent:#c99b3c; }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--black);color:var(--white);font-family:'Barlow',sans-serif;font-weight:300;overflow-x:hidden;}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.4;}
+  .hero{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;position:relative;overflow:hidden;border-bottom:1px solid #2a2a2a;}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 40%,rgba(192,57,43,.13) 0%,transparent 60%),radial-gradient(ellipse 50% 80% at 10% 80%,rgba(212,160,23,.06) 0%,transparent 50%),var(--black);z-index:0;}
+  .hero-bg::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(92deg,transparent,transparent 120px,rgba(255,255,255,.012) 120px,rgba(255,255,255,.012) 121px);z-index:1;}
+  nav{position:relative;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:2rem 4rem;border-bottom:1px solid rgba(255,255,255,.06);}
+  .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.15em;color:var(--white);text-decoration:none;}
+  .nav-tag{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);}
+  .hero-content{position:relative;z-index:10;display:flex;flex-direction:column;justify-content:center;padding:4rem 4rem 2rem;}
+  .hero-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:.4em;text-transform:uppercase;color:var(--red);margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s .2s ease forwards;}
+  .hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.5rem,13vw,13rem);line-height:.88;color:var(--white);opacity:0;animation:fadeUp .8s .4s ease forwards;}
+  .hero-title .red{display:block;color:var(--red);}
+  .hero-title .outline{display:block;color:transparent;-webkit-text-stroke:1px rgba(242,240,235,.2);}
+  .hero-sub{margin-top:2.5rem;max-width:520px;font-size:1rem;line-height:1.75;color:rgba(242,240,235,.6);opacity:0;animation:fadeUp .8s .6s ease forwards;}
+  .hero-cta-row{margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .8s ease forwards;}
+  .btn-primary{background:var(--red);color:var(--white);padding:.85rem 2.2rem;font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;border:none;cursor:pointer;transition:background .2s,transform .15s;text-decoration:none;display:inline-block;}
+  .btn-primary:hover{background:var(--red-dark);transform:translateY(-1px);}
+  .btn-ghost{background:transparent;color:var(--white);padding:.85rem 2.2rem;font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;border:1px solid rgba(255,255,255,.2);cursor:pointer;transition:border-color .2s,transform .15s;text-decoration:none;display:inline-block;}
+  .btn-ghost:hover{border-color:var(--white);transform:translateY(-1px);}
+  .hero-bottom{position:relative;z-index:10;padding:2rem 4rem;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(255,255,255,.06);opacity:0;animation:fadeUp .8s 1s ease forwards;}
+  .stat-row{display:flex;gap:3rem;}
+  .stat{text-align:center;}
+  .stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--white);line-height:1;}
+  .stat-label{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:.3rem;}
+  .scroll-hint{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:.8rem;}
+  .scroll-hint::before{content:'';display:block;width:1px;height:2.5rem;background:linear-gradient(to bottom,transparent,var(--muted));}
+  section{padding:7rem 4rem;}
+  .section-label{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;color:var(--red);margin-bottom:1rem;}
+  .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,6vw,6rem);line-height:.92;color:var(--white);margin-bottom:2rem;}
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;border-bottom:1px solid rgba(255,255,255,.06);}
+  .about-text p{font-size:1rem;line-height:1.8;color:rgba(242,240,235,.65);margin-bottom:1.5rem;}
+  .about-text p strong{color:var(--white);font-weight:600;}
+  .tag-strip{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:2rem;}
+  .tag{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;padding:.4rem .9rem;border:1px solid rgba(255,255,255,.15);color:var(--muted);}
+  .hero-photo{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center;border:1px solid #2a2a2a;display:block;}
+  .gallery{background:var(--grey);border-bottom:1px solid rgba(255,255,255,.06);}
+  .gallery-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:3rem;}
+  .gallery-item{overflow:hidden;position:relative;aspect-ratio:3/4;}
+  .gallery-item img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .5s ease;filter:brightness(.88) contrast(1.05);}
+  .gallery-item:hover img{transform:scale(1.04);filter:brightness(1) contrast(1.05);}
+  .gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5) 0%,transparent 50%);pointer-events:none;}
+  .gallery-caption{position:absolute;bottom:.8rem;left:.8rem;z-index:2;font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(242,240,235,.7);}
+  .clip{background:var(--black);border-bottom:1px solid rgba(255,255,255,.06);}
+  .clip-wrap{margin-top:3rem;max-width:420px;border:1px solid rgba(255,255,255,.1);background:var(--grey);}
+  .clip-wrap video{width:100%;display:block;aspect-ratio:9/16;background:#000;}
+  .audience{background:var(--black);border-bottom:1px solid rgba(255,255,255,.06);}
+  .audience-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06);margin-top:3.5rem;border:1px solid rgba(255,255,255,.06);}
+  .audience-card{background:var(--black);padding:2.5rem 2rem;text-align:center;transition:background .3s;}
+  .audience-card:hover{background:rgba(192,57,43,.07);}
+  .audience-card .big{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:var(--red);line-height:1;}
+  .audience-card .label{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:.5rem;}
+  .social{background:var(--grey);border-bottom:1px solid rgba(255,255,255,.06);}
+  .social-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem;}
+  .social-card{padding:2.5rem;border:1px solid rgba(255,255,255,.08);background:var(--black);position:relative;overflow:hidden;transition:border-color .3s;}
+  .social-card:hover{border-color:rgba(192,57,43,.4);}
+  .social-card .platform{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;color:var(--red);margin-bottom:.8rem;}
+  .social-card .handle{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--white);margin-bottom:.5rem;}
+  .social-card .flw{font-size:.9rem;color:rgba(242,240,235,.5);margin-bottom:1.5rem;}
+  .social-card .metric-row{display:flex;gap:2rem;}
+  .social-card .metric-val{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--white);line-height:1;}
+  .social-card .metric-lbl{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:.3rem;}
+  .social-card .bg-icon{position:absolute;right:1.5rem;top:1rem;font-size:5rem;opacity:.04;}
+  .why{background:var(--black);border-bottom:1px solid rgba(255,255,255,.06);}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:3.5rem;border:1px solid rgba(255,255,255,.08);}
+  .why-card{padding:2.5rem;border-right:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);transition:background .3s;position:relative;overflow:hidden;}
+  .why-card:hover{background:rgba(192,57,43,.06);}
+  .why-card:nth-child(3n){border-right:none;}
+  .why-card:nth-last-child(-n+3){border-bottom:none;}
+  .why-num{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:rgba(255,255,255,.04);position:absolute;top:.8rem;right:1.2rem;line-height:1;}
+  .why-icon{margin-bottom:1rem;}
+  .why-icon svg{width:1.9rem;height:1.9rem;stroke:var(--accent);}
+  .why-name{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--white);margin-bottom:.7rem;}
+  .why-desc{font-size:.87rem;line-height:1.7;color:rgba(242,240,235,.5);}
+  .pitch{background:var(--grey);border-bottom:1px solid rgba(255,255,255,.06);}
+  .pitch-inner{max-width:920px;}
+  .pitch-quote{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,4.5vw,4rem);line-height:1.05;color:var(--white);margin:3rem 0;padding-left:2rem;border-left:3px solid var(--red);}
+  .pitch-body p{font-size:1rem;line-height:1.85;color:rgba(242,240,235,.65);margin-bottom:1.5rem;max-width:680px;}
+  .pitch-body p strong{color:var(--white);}
+  .collab-box{margin-top:3rem;padding:2.5rem;border:1px solid rgba(192,57,43,.3);background:rgba(192,57,43,.04);display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+  .collab-side h4{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;color:var(--red);margin-bottom:1rem;}
+  .collab-side ul{list-style:none;}
+  .collab-side ul li{font-size:.9rem;line-height:1.6;color:rgba(242,240,235,.65);padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:center;gap:.7rem;}
+  .collab-side ul li::before{content:'→';color:var(--red);font-size:.75rem;}
+  .upcoming{background:var(--black);border-bottom:1px solid rgba(255,255,255,.06);}
+  .events-list{margin-top:3rem;}
+  .event-row{display:grid;grid-template-columns:100px 1fr auto;gap:2rem;align-items:center;padding:1.8rem 0;border-bottom:1px solid rgba(255,255,255,.06);transition:padding-left .25s;}
+  .event-row:hover{padding-left:.5rem;}
+  .event-row:first-child{border-top:1px solid rgba(255,255,255,.06);}
+  .event-date{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--red);line-height:1.3;text-align:right;}
+  .event-info h3{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--white);margin-bottom:.3rem;}
+  .event-info p{font-size:.82rem;color:var(--muted);}
+  .event-badge{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;padding:.35rem .8rem;background:rgba(192,57,43,.15);color:var(--red);border:1px solid rgba(192,57,43,.3);white-space:nowrap;}
+  .contact{background:var(--grey);position:relative;overflow:hidden;}
+  .contact::before{content:'BBB';position:absolute;font-family:'Bebas Neue',sans-serif;font-size:30vw;color:rgba(255,255,255,.02);right:-5vw;bottom:-5vw;line-height:1;pointer-events:none;letter-spacing:-.05em;}
+  .contact-grid{display:grid;grid-template-columns:1fr;max-width:640px;position:relative;z-index:2;}
+  .contact-tagline{font-size:1rem;line-height:1.7;color:rgba(242,240,235,.55);margin-bottom:2.5rem;max-width:380px;}
+  .contact-details{display:flex;flex-direction:column;gap:1.5rem;}
+  .contact-item label{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:.3rem;}
+  .contact-item a,.contact-item span{font-size:1.05rem;color:var(--white);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:.15rem;transition:border-color .2s;}
+  .contact-item a:hover{border-color:var(--red);}
+  footer{padding:2rem 4rem;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center;}
+  .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.15em;color:rgba(242,240,235,.3);}
+  .footer-copy{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,240,235,.2);}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.visible{opacity:1;transform:none;}
+  @media(max-width:900px){
+    nav,section,footer{padding-left:1.5rem;padding-right:1.5rem;}
+    .hero-content{padding:3rem 1.5rem 1.5rem;}
+    .hero-bottom{padding:1.5rem;flex-direction:column;gap:1.5rem;align-items:flex-start;}
+    .about,.contact-grid{grid-template-columns:1fr;gap:3rem;}
+    .audience-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid,.social-grid{grid-template-columns:1fr;}
+    .why-card{border-right:none;}
+    .collab-box{grid-template-columns:1fr;}
+    .event-row{grid-template-columns:80px 1fr;}
+    .event-badge{display:none;}
+    .gallery-grid{grid-template-columns:1fr 1fr 1fr;}
+  }
+  @media(max-width:480px){
+    .hero-title{font-size:clamp(3.2rem,16vw,5rem);}
+    .stat-row{gap:1.5rem;flex-wrap:wrap;}
+    .hero-cta-row{flex-direction:column;align-items:stretch;}
+    .hero-cta-row a{text-align:center;}
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+    .audience-grid{grid-template-columns:1fr 1fr;}
+    footer{flex-direction:column;gap:.5rem;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <nav>
+    <a href="#" class="nav-logo">Boys.Being.Boys</a>
+    <span class="nav-tag">Electronic Press Kit — 2026</span>
+  </nav>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Car Club · Eastrand Leondale</p>
+    <h1 class="hero-title">Boys<br><span class="red">Being</span><br><span class="outline">Boys</span></h1>
+    <p class="hero-sub">A growing car community rooted in the Eastrand, bringing enthusiasts together through parkoffs, content creation, and unforgettable automotive experiences.</p>
+    <div class="hero-cta-row">
+      <a href="#pitch" class="btn-primary">Partnership Proposal</a>
+      <a href="#contact" class="btn-ghost">Contact Xabiso</a>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div class="stat-row">
+      <div class="stat"><div class="stat-num">5K+</div><div class="stat-label">Social Followers</div></div>
+      <div class="stat"><div class="stat-num">150+</div><div class="stat-label">Attendees / Event</div></div>
+      <div class="stat"><div class="stat-num">290K+</div><div class="stat-label">Monthly Views</div></div>
+    </div>
+    <div class="scroll-hint">Scroll to Explore</div>
+  </div>
+</section>
+
+<section class="about reveal" id="about">
+  <div class="about-text">
+    <p class="section-label">Who We Are</p>
+    <h2 class="section-title">Built in the<br>Eastrand,<br>Built for Petrolheads</h2>
+    <p><strong>Boys.Being.Boys</strong> is a growing car community based in <strong>Eastrand Leondale</strong>, bringing together car enthusiasts through parkoffs and social media content.</p>
+    <p>Our mission is to create <strong>memorable automobile experiences</strong> while promoting local brands. We run our signature event, <strong>Eastrand Sunday Scrapes</strong>, and continue to grow across Ekurhuleni and surrounding areas.</p>
+    <div class="tag-strip">
+      <span class="tag">Parkoffs</span><span class="tag">Car Meets</span><span class="tag">Sunday Scrapes</span><span class="tag">Brand Activations</span><span class="tag">Social Content</span><span class="tag">Ekurhuleni</span>
+    </div>
+  </div>
+  <div>
+    <img class="hero-photo" src="images/photo-4.jpg" alt="Eastrand Sunday Scrapes"/>
+  </div>
+</section>
+
+<section class="gallery reveal" id="gallery">
+  <p class="section-label">Previous Events</p>
+  <h2 class="section-title">Eastrand<br>Sunday Scrapes</h2>
+    <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="images/photo-1.jpg" alt="Eastrand Sunday Scrapes car meet"/>
+      <span class="gallery-caption">The Builds</span>
+    </div>
+    <div class="gallery-item">
+      <img src="images/photo-2.jpg" alt="Eastrand Sunday Scrapes car meet"/>
+      <span class="gallery-caption">The Crowd</span>
+    </div>
+    <div class="gallery-item">
+      <img src="images/photo-3.jpg" alt="Eastrand Sunday Scrapes car meet"/>
+      <span class="gallery-caption">The Culture</span>
+    </div>
+    <div class="gallery-item">
+      <img src="images/photo-5.jpg" alt="Eastrand Sunday Scrapes car meet"/>
+      <span class="gallery-caption">The Stance</span>
+    </div>
+    <div class="gallery-item">
+      <img src="images/photo-1.jpg" alt="Eastrand Sunday Scrapes car meet"/>
+      <span class="gallery-caption">The Scene</span>
+    </div>
+  </div>
+</section>
+
+<section class="clip reveal" id="clip">
+  <p class="section-label">See It In Motion</p>
+  <h2 class="section-title">Watch The<br>Scrapes</h2>
+  <div class="clip-wrap">
+    <video controls playsinline preload="metadata" poster="video/bbb-poster.jpg">
+      <source src="video/bbb-clip.mp4" type="video/mp4">
+      Your browser doesn't support embedded video. <a href="video/bbb-clip.mp4">Download the clip</a> instead.
+    </video>
+  </div>
+</section>
+
+<section class="audience reveal" id="audience">
+  <p class="section-label">Our Audience</p>
+  <h2 class="section-title">Real People,<br>Real Reach</h2>
+  <div class="audience-grid">
+    <div class="audience-card"><div class="big">5 000+</div><div class="label">Social Media Followers</div></div>
+    <div class="audience-card"><div class="big">150+</div><div class="label">Attendees Per Event</div></div>
+    <div class="audience-card"><div class="big">20–35</div><div class="label">Audience Age Range</div></div>
+    <div class="audience-card"><div class="big">EKU</div><div class="label">Ekurhuleni &amp; Surrounding Areas</div></div>
+  </div>
+</section>
+
+<section class="social reveal" id="social">
+  <p class="section-label">Social Media Performance</p>
+  <h2 class="section-title">Numbers<br>That Move</h2>
+  <div class="social-grid">
+    <div class="social-card">
+      <div class="bg-icon">📸</div>
+      <div class="platform">Instagram</div>
+      <div class="handle">@boys.b.boys.25</div>
+      <div class="flw">New &amp; growing page</div>
+      <div class="metric-row"><div><div class="metric-val">450+</div><div class="metric-lbl">Followers</div></div></div>
+      <br><a href="https://www.instagram.com/boys.b.boys.25" target="_blank" class="btn-ghost" style="font-size:.7rem;padding:.6rem 1.4rem;">View Profile</a>
+    </div>
+    <div class="social-card">
+      <div class="bg-icon">🎵</div>
+      <div class="platform">TikTok</div>
+      <div class="handle">boys.being.boys25</div>
+      <div class="flw">Primary growth platform</div>
+      <div class="metric-row">
+        <div><div class="metric-val">5 000+</div><div class="metric-lbl">Followers</div></div>
+        <div><div class="metric-val">290K+</div><div class="metric-lbl">Monthly Views</div></div>
+      </div>
+      <br><a href="https://www.tiktok.com/@boys.being.boys25?_r=1&amp;_t=ZS-96vLF2mUys1" target="_blank" class="btn-ghost" style="font-size:.7rem;padding:.6rem 1.4rem;">View TikTok</a>
+    </div>
+  </div>
+</section>
+
+<section class="why reveal" id="why">
+  <p class="section-label">Why Sponsor Us</p>
+  <h2 class="section-title">Your Brand,<br>Our Stage</h2>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-num">01</div><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-7.2-8-13a8 8 0 0 1 16 0c0 5.8-8 13-8 13Z"/><circle cx="12" cy="9" r="2.5"/></svg></div><div class="why-name">Brand Exposure at Events</div><p class="why-desc">You're right there with the crowd — seen by 150+ car people face to face at every event, not scrolled past in a feed.</p></div>
+    <div class="why-card"><div class="why-num">02</div><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="1"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5.5-5.5L9 17"/></svg></div><div class="why-name">Logo Placement on Posters</div><p class="why-desc">Every poster we put out for an event carries your logo — reaching thousands across our socials before anyone even arrives.</p></div>
+    <div class="why-card"><div class="why-num">03</div><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v9a2 2 0 0 0 2 2h3l3 4V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2Z"/><path d="M15 8h5M15 12h3"/></svg></div><div class="why-name">Social Media Mentions</div><p class="why-desc">We tag you, shout you out, and put your name in front of our audience — around 290,000+ monthly views and growing.</p></div>
+    <div class="why-card"><div class="why-num">04</div><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg></div><div class="why-name">Product Placement</div><p class="why-desc">Bring your product out to the event. We'll set up a spot for it, put it in people's hands, and feature it in our content.</p></div>
+    <div class="why-card"><div class="why-num">05</div><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l6-6M14.5 10.5c2-2 5-4.5 6.5-3s-1 4.5-3 6.5c-2 2-5.5 3-7 1.5s-.5-5 1.5-7Z"/><path d="M9 14c-1-2-3-1.5-4 0-.7 1-1 3-1 3s2-.3 3-1c1.5-1 2-3 0-4"/></svg></div><div class="why-name">Gain New Customers</div><p class="why-desc">Our crowd is mostly 20–35 year olds around Ekurhuleni who actually go looking for local brands to back — real customers, not just numbers.</p></div>
+    <div class="why-card"><div class="why-num">06</div><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 12.5 11 15l5-5"/><circle cx="12" cy="12" r="9"/></svg></div><div class="why-name">Community Credibility</div><p class="why-desc">When people see you standing behind a real grassroots car community, that carries more weight than an ad ever could. It's trust you earn, not trust you buy.</p></div>
+  </div>
+</section>
+
+<section class="pitch reveal" id="pitch">
+  <div class="pitch-inner">
+    <p class="section-label">Partnership Proposal</p>
+    <h2 class="section-title">Egoli<br>Distillery<br>&#xD7; BBB</h2>
+    <blockquote class="pitch-quote">"Two local brands. One community. Let's make something they'll talk about."</blockquote>
+    <div class="pitch-body">
+      <p>We see <strong>Egoli Distillery</strong> as a natural fit for Boys.Being.Boys. Car culture is a lifestyle — and lifestyle events demand the right atmosphere. The right crowd, the right content, and <strong>the right drink in hand</strong>.</p>
+      <p>Our audience is made up of passionate, brand-aware individuals aged 20–35 who appreciate craftsmanship — whether that's under a hood or in a glass. We're not offering you an ad slot. We're offering a <strong>cultural home</strong> within a movement that's already moving fast.</p>
+      <p>With events on <strong>14 June</strong> and <strong>28 June 2026</strong> at Rondebult Bird Sanctuary, there's an immediate opportunity to place Egoli Distillery in front of a live, captive audience — and on camera for thousands more online.</p>
+    </div>
+    <div class="collab-box">
+      <div class="collab-side">
+        <h4>What We Bring</h4>
+        <ul>
+          <li>150+ attendees per event, 100+ at next two</li>
+          <li>290 000+ monthly TikTok views</li>
+          <li>Authentic Eastrand car community reach</li>
+          <li>On-ground product placement space</li>
+          <li>Event photo &amp; video featuring your brand</li>
+          <li>Flexible, accessible partnership structure</li>
+        </ul>
+      </div>
+      <div class="collab-side">
+        <h4>Partnership Opportunities</h4>
+        <ul>
+          <li>Official spirits partner — Sunday Scrapes</li>
+          <li>Branded tasting &amp; sampling station</li>
+          <li>Logo on all event promotional posters</li>
+          <li>Named series — Egoli x BBB Nights</li>
+          <li>Social media mentions &amp; content features</li>
+          <li>Product placement in event videos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--
+  ============================================================
+  HOW TO ADD / REMOVE EVENTS (no HTML or coding knowledge needed)
+  ============================================================
+  Scroll down to the <script id="events-data"> block near the
+  bottom of this file. Each event is one line like this:
+
+    { date: "2026-08-16", title: "Eastrand Sunday Scrapes — Round 3",
+      location: "Rondebult Bird Sanctuary", details: "Expected 100+ attendees" },
+
+  To ADD an event: copy one line, paste it, change the details.
+  To REMOVE an event: delete its line.
+  Past events disappear automatically once their date has passed —
+  you never need to manually remove old ones. If there are no
+  upcoming events, this whole section hides itself automatically.
+  ============================================================
+-->
+<section class="upcoming reveal" id="events" style="display:none;">
+  <p class="section-label">Upcoming Events</p>
+  <h2 class="section-title">Eastrand<br>Sunday<br>Scrapes</h2>
+  <div class="events-list" id="events-list"></div>
+</section>
+
+<section class="contact reveal" id="contact">
+  <div class="contact-grid">
+    <div class="contact-left">
+      <p class="section-label">Let's Build Something</p>
+      <h2 class="section-title">Get In<br>Touch</h2>
+      <p class="contact-tagline">Ready to talk partnership? We'd love to bring Egoli Distillery into the Boys.Being.Boys family. Reach out and let's make it happen.</p>
+      <div class="contact-details">
+        <div class="contact-item"><label>Contact Person</label><span>Xabiso</span></div>
+        <div class="contact-item"><label>Phone</label><a href="tel:0639787784">063 978 7784</a></div>
+        <div class="contact-item"><label>Email</label><a href="mailto:xndluzele26@gmail.com">xndluzele26@gmail.com</a></div>
+        <div class="contact-item"><label>Instagram</label><a href="https://www.instagram.com/boys.b.boys.25" target="_blank">@boys.b.boys.25</a></div>
+        <div class="contact-item"><label>TikTok</label><a href="https://www.tiktok.com/@boys.being.boys25?_r=1&amp;_t=ZS-96vLF2mUys1" target="_blank">boys.being.boys25</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">Boys.Being.Boys</span>
+  <span class="footer-copy">Eastrand Sunday Scrapes · EPK 2026</span>
+</footer>
+
+<script id="events-data">
+  // Add/remove events by editing this list. See the comment above the
+  // <section id="events"> in the HTML for full instructions.
+  const EVENTS = [
+    { date: "2026-06-14", title: "Eastrand Sunday Scrapes — Round 1", location: "Rondebult Bird Sanctuary", details: "Expected 100+ attendees · Parkoff, content, vibes" },
+    { date: "2026-06-28", title: "Eastrand Sunday Scrapes — Round 2", location: "Rondebult Bird Sanctuary", details: "Expected 100+ attendees · Perfect for brand activation" },
+  ];
+
+  (function renderEvents() {
+    const today = new Date(); today.setHours(0,0,0,0);
+    const upcoming = EVENTS
+      .filter(e => new Date(e.date) >= today)
+      .sort((a, b) => new Date(a.date) - new Date(b.date));
+
+    const section = document.getElementById('events');
+    const list = document.getElementById('events-list');
+    if (!upcoming.length) { section.style.display = 'none'; return; }
+
+    section.style.display = '';
+    const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+    list.innerHTML = upcoming.map(e => {
+      const d = new Date(e.date);
+      return `<div class="event-row">
+        <div class="event-date">${d.getDate()}<br>${months[d.getMonth()]}<br>${d.getFullYear()}</div>
+        <div class="event-info"><h3>${e.title}</h3><p>${e.location} · ${e.details}</p></div>
+        <span class="event-badge">Upcoming</span>
+      </div>`;
+    }).join('');
+  })();
+</script>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
